@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:3840px;height:1646px;overflow:hidden;background:#0B1222;font-family:'Inter Display','Inter',sans-serif}
+.wrap{position:relative;width:3840px;height:1646px;overflow:hidden;
+ background:radial-gradient(ellipse 1800px 900px at 70% 35%,#1d3a5c 0%,#0f1d33 55%,#0a1120 100%)}
+svg.court{position:absolute;inset:0}
+.title{position:absolute;left:330px;top:330px;color:#fff}
+.title .p{font-size:330px;font-weight:900;letter-spacing:-6px;line-height:.9;font-style:italic}
+.title .b{font-size:330px;font-weight:900;letter-spacing:-6px;line-height:.9;font-style:italic;color:#FACC15}
+.bar{width:520px;height:16px;border-radius:8px;margin:70px 0 60px;background:linear-gradient(90deg,#14B8A6,#9B7BD4)}
+.tag{font-size:104px;font-weight:600;line-height:1.15;color:#E2E8F0}
+.tag span{color:#2DD4BF}
+.watch{position:absolute;left:2470px;top:250px;width:760px;height:900px}
+.band{position:absolute;left:170px;width:420px;height:260px;background:linear-gradient(#2a3346,#1a2131);border-radius:60px}
+.band.t{top:-170px}.band.btm{bottom:-170px}
+.case{position:absolute;inset:0;border-radius:190px;background:linear-gradient(145deg,#4b5568,#1b2230 60%,#111722);box-shadow:0 60px 160px rgba(0,0,0,.6),inset 0 0 0 6px rgba(255,255,255,.08)}
+.crown{position:absolute;right:-40px;top:250px;width:60px;height:170px;border-radius:24px;background:linear-gradient(90deg,#3b4456,#6b7487)}
+.screen{position:absolute;inset:42px;border-radius:150px;background:#000;overflow:hidden}
+.half{position:absolute;left:30px;right:30px;color:#fff;text-align:center;font-weight:900}
+.top{top:105px;height:265px;background:#0D9488;border-radius:24px}
+.mid{top:380px;height:120px;background:#1f1f22;color:#9aa1ad;font-size:54px;font-weight:700;line-height:1.1;display:flex;justify-content:space-between;align-items:center;padding:0 40px;text-align:left}
+.mid b{color:#FACC15}
+.bot{top:510px;height:265px;background:#9B7BD4;border-radius:24px}
+.half .n{font-size:56px;font-weight:700;margin-top:18px}
+.half .s{font-size:165px;line-height:1;margin-top:6px;letter-spacing:-4px}
+.dot{display:inline-block;width:40px;height:40px;border-radius:50%;background:#FACC15;margin-left:14px;vertical-align:middle}
+.ball{position:absolute;left:3150px;top:1110px;width:300px;height:300px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f4ff7a 0%,#d9ea2b 45%,#9fb012 100%);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 160px rgba(217,234,43,.35)}
+.ball{overflow:hidden}
+.ball:before,.ball:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:12px solid rgba(255,255,255,.9);box-sizing:border-box;top:0}
+.ball:before{left:-205px}.ball:after{left:205px}
+.ballclip{position:absolute;left:3150px;top:1110px;width:300px;height:300px;border-radius:50%;overflow:hidden}
+</style></head><body><div class="wrap">
+<svg class="court" viewBox="0 0 3840 1646" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11506b"/><stop offset="1" stop-color="#0b2f45"/></linearGradient>
+  <pattern id="mesh" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M0 0L46 46M46 0L0 46" stroke="#5b7b9c" stroke-width="2" opacity=".35"/></pattern>
+ </defs>
+ <!-- back fence -->
+ <rect x="1500" y="300" width="2340" height="560" fill="url(#mesh)"/>
+ <line x1="1500" y1="300" x2="3840" y2="300" stroke="#7d98b5" stroke-width="6" opacity=".5"/>
+ <!-- floor in perspective -->
+ <polygon points="1500,860 3840,860 3840,1646 900,1646" fill="url(#floor)"/>
+ <!-- lines -->
+ <g stroke="#e8f1f8" stroke-width="10" opacity=".9" fill="none">
+  <line x1="1500" y1="860" x2="900" y2="1646"/>
+  <line x1="1250" y1="1190" x2="3840" y2="1190"/>
+  <line x1="2620" y1="860" x2="2300" y2="1646" stroke-width="12"/>
+ </g>
+ <!-- net -->
+ <rect x="1320" y="1000" width="2520" height="150" fill="url(#mesh)" opacity=".9"/>
+ <line x1="1320" y1="1000" x2="3840" y2="1000" stroke="#f1f5f9" stroke-width="14"/>
+ <!-- soft vignette on the left for text -->
+ <rect x="0" y="0" width="2200" height="1646" fill="url(#fade)"/>
+ <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0a1120" stop-opacity=".97"/><stop offset=".7" stop-color="#0a1120" stop-opacity=".6"/><stop offset="1" stop-color="#0a1120" stop-opacity="0"/></linearGradient>
+</svg>
+<div class="title"><div class="p">PADEL</div><div class="b">BATTLE</div><div class="bar"></div>
+<div class="tag">Score every point<br><span>from your Apple Watch</span></div></div>
+<div class="watch"><div class="band t"></div><div class="band btm"></div><div class="case"></div><div class="crown"></div>
+ <div class="screen">
+  <div class="half top"><div class="n">Ana<span class="dot"></span></div><div class="s">40</div></div>
+  <div class="half mid"><div>Ana<br>Leo</div><div style="text-align:right"><b>5</b><br><b>4</b></div></div>
+  <div class="half bot"><div class="n">Leo</div><div class="s">AD</div></div>
+ </div></div>
+<div class="ball"></div>
+</div></body></html>
