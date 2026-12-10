@@ -1,10 +1,12 @@
 import PadelScoreKit
+import StoreKit
 import SwiftUI
 
 struct HomeView: View {
   @ObservedObject var store: PhoneStore
   @ObservedObject private var sync = SyncSession.shared
   @State private var showNewMatch = false
+  @Environment(\.requestReview) private var requestReview
 
   var body: some View {
     NavigationStack {
@@ -85,6 +87,20 @@ struct HomeView: View {
       .sheet(isPresented: $showNewMatch) {
         NewMatchView(store: store)
       }
+      // After a few saved matches, ask for an App Store rating. Apple decides whether the
+      // prompt actually shows, and limits it to a few times a year.
+      .onAppear(perform: askForReviewIfDue)
+      .onChange(of: store.wantsReview) { _, _ in askForReviewIfDue() }
+    }
+  }
+
+  private func askForReviewIfDue() {
+    guard store.wantsReview, !showNewMatch else { return }
+    store.reviewRequested()
+    Task {
+      // Let the home screen settle first, e.g. right after leaving a match.
+      try? await Task.sleep(for: .seconds(1))
+      requestReview()
     }
   }
 }
