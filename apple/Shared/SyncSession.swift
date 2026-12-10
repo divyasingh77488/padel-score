@@ -95,28 +95,39 @@ final class SyncSession: NSObject, ObservableObject {
   }
 
   /// Watch: asks the phone for the next match. iOS wakes the phone app to answer if needed.
-  func requestNextMatch() {
+  /// `showStatus` is for the "Check phone" button: automatic checks (on opening the app or
+  /// reconnecting) stay silent, since the connection is often not ready yet and the match
+  /// arrives a moment later anyway.
+  func requestNextMatch(showStatus: Bool = false) {
     #if os(watchOS)
+      func report(_ message: String?) {
+        if showStatus { phoneCheck = message }
+      }
       guard let session, session.activationState == .activated else {
-        phoneCheck = "Still connecting…"
+        report("Still connecting…")
         return
       }
       guard session.isReachable else {
-        phoneCheck = "iPhone not reachable. Is Bluetooth on and the phone nearby?"
+        report("iPhone not reachable. Is Bluetooth on and the phone nearby?")
         return
       }
-      phoneCheck = "Asking your iPhone…"
+      report("Asking your iPhone…")
       session.sendMessage(
         [Key.request: Key.next],
         replyHandler: { reply in
           Task { @MainActor in
             let data = reply[Key.next] as? Data
             let found = data.flatMap { SyncCoding.decode(PlannedMatch.self, from: $0) } != nil
-            self.phoneCheck = found ? nil : "No match waiting on your iPhone."
+            if found {
+              self.phoneCheck = nil
+            } else if showStatus {
+              self.phoneCheck = "No match waiting on your iPhone."
+            }
             self.handle(context: reply)
           }
         },
         errorHandler: { error in
+          guard showStatus else { return }
           let message = error.localizedDescription
           Task { @MainActor in self.phoneCheck = "Couldn't reach the iPhone app: \(message)" }
         })

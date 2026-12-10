@@ -141,7 +141,7 @@ final class MatchModel: ObservableObject {
 
   /// Asks the phone for the next match, e.g. from a button.
   func checkPhone() {
-    sync.requestNextMatch()
+    sync.requestNextMatch(showStatus: true)
   }
 
   private func saveCurrent() {
