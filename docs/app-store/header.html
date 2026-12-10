@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:3840px;height:1646px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.wrap{position:relative;width:3840px;height:1646px;overflow:hidden;background:#0F172A}
+/* split panel: teal top, lilac bottom, cut diagonally on the left */
+.panel{position:absolute;left:1900px;top:0;width:2200px;height:1646px;clip-path:polygon(380px 0,100% 0,100% 100%,0 100%)}
+.panel .t{position:absolute;left:0;right:0;top:0;height:823px;background:linear-gradient(120deg,#0F766E,#14B8A6)}
+.panel .l{position:absolute;left:0;right:0;bottom:0;height:823px;background:linear-gradient(120deg,#7C5CC4,#A78BDA)}
+.panel .mid{position:absolute;left:0;right:0;top:793px;height:60px;background:#0F172A}
+/* big faint score digits in the panel */
+.ghost{position:absolute;font-weight:900;color:rgba(255,255,255,.13);letter-spacing:-20px;line-height:1}
+.g1{left:2420px;top:40px;font-size:700px}
+.g2{left:3120px;top:900px;font-size:700px}
+/* text */
+.txt{position:absolute;left:300px;top:360px;color:#fff}
+.kicker{display:flex;gap:26px;align-items:center;font-size:62px;font-weight:700;letter-spacing:10px;color:#94A3B8;text-transform:uppercase}
+.kicker i{width:46px;height:46px;border-radius:50%;background:#FACC15;display:inline-block}
+.name{font-size:250px;font-weight:800;letter-spacing:-7px;line-height:1;margin-top:40px}
+.name span{color:#FACC15}
+.tag{margin-top:70px;font-size:96px;font-weight:600;line-height:1.2;color:#E2E8F0}
+.chips{display:flex;gap:28px;margin-top:80px}
+.chip{font-size:56px;font-weight:700;padding:22px 44px;border-radius:60px;border:4px solid #334155;color:#CBD5E1}
+.chip.a{border-color:#14B8A6;color:#5EEAD4}.chip.b{border-color:#A78BDA;color:#C4B5FD}.chip.c{border-color:#FACC15;color:#FDE68A}
+/* watch, tilted */
+.watch{position:absolute;left:2650px;top:330px;width:640px;height:760px;transform:rotate(-8deg)}
+.band{position:absolute;left:150px;width:340px;height:300px;background:linear-gradient(#1e293b,#0f172a);border-radius:50px}
+.band.t{top:-230px}.band.b{bottom:-230px}
+.case{position:absolute;inset:0;border-radius:160px;background:linear-gradient(145deg,#64748b,#1e293b 55%,#0b1220);box-shadow:0 80px 160px rgba(0,0,0,.55)}
+.crown{position:absolute;right:-34px;top:210px;width:52px;height:150px;border-radius:20px;background:linear-gradient(90deg,#475569,#94a3b8)}
+.screen{position:absolute;inset:36px;border-radius:126px;background:#000;overflow:hidden}
+.h{position:absolute;left:26px;right:26px;color:#fff;text-align:center;font-weight:900;border-radius:20px}
+.h.top{top:90px;height:225px;background:#0D9488}
+.h.bot{top:425px;height:225px;background:#9B7BD4}
+.h .n{font-size:48px;font-weight:700;margin-top:16px}
+.h .s{font-size:140px;line-height:1;margin-top:4px;letter-spacing:-3px}
+.h.mid{top:315px;height:110px;background:#1f1f22;border-radius:0;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-size:46px;font-weight:700;color:#9aa1ad;text-align:left;line-height:1.15}
+.h.mid b{color:#FACC15}
+.dot{display:inline-block;width:34px;height:34px;border-radius:50%;background:#FACC15;margin-left:12px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<div class="panel"><div class="t"></div><div class="l"></div><div class="mid"></div></div>
+<div class="ghost g1">15</div><div class="ghost g2">30</div>
+<div class="txt">
+ <div class="kicker"><i></i>Padel scorekeeper</div>
+ <div class="name">Padel <span>Battle</span></div>
+ <div class="tag">Tap the watch. Keep the score.<br>Play the point.</div>
+ <div class="chips"><div class="chip a">Golden point</div><div class="chip b">Star point</div><div class="chip c">Advantage</div></div>
+</div>
+<div class="watch"><div class="band t"></div><div class="band b"></div><div class="case"></div><div class="crown"></div>
+ <div class="screen">
+  <div class="h top"><div class="n">Ana<span class="dot"></span></div><div class="s">40</div></div>
+  <div class="h mid"><div>Ana<br>Leo</div><div style="text-align:right"><b>5</b><br><b>4</b></div></div>
+  <div class="h bot"><div class="n">Leo</div><div class="s">AD</div></div>
+ </div></div>
+</div></body></html>
