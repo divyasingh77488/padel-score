@@ -2,6 +2,8 @@
 
 A padel scorekeeper for iPhone and Apple Watch.
 
+**[Download on the App Store](https://apps.apple.com/app/id6824677315)** (free)
+
 <p>
   <img src="docs/screenshots/setup.png" width="200" alt="Setup screen">
   <img src="docs/screenshots/match.png" width="200" alt="Match screen">
