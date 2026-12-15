@@ -24,6 +24,30 @@ A padel scorekeeper for iPhone and Apple Watch.
 You can also set up a match on the watch itself, or score on the iPhone with **Play on phone**.
 Everything is stored on your devices only.
 
+## How it works
+
+- **The score is never stored, only the points.** A match is its setup plus the list of who won
+  each point. [`computeScore`](apple/PadelScoreKit/Sources/PadelScoreKit/ComputeScore.swift)
+  replays that list to get the games, sets and server, so undo just removes the last point and
+  can't leave the score in a wrong state.
+- **One set of rules for both apps.** The scoring engine is a Swift package with no UI code,
+  shared by the iPhone and the watch.
+- **Sync copes with a lost connection.** Nothing is sent during play. The latest update is kept
+  until the system accepts it and tried again when the connection changes. The phone ignores
+  matches it has already seen, so receiving one twice is harmless. See
+  [`SyncSession`](apple/Shared/SyncSession.swift).
+- **Private.** No account, no server, no tracking.
+
+**Built with** Swift, SwiftUI and WatchConnectivity, using Claude as a coding assistant. The
+TypeScript code in `src/` is the first version (Expo), kept as a starting point for Android.
+
+## Tests
+
+```bash
+cd apple/PadelScoreKit && swift test   # Swift scoring engine and match records
+npm ci && npm test                     # TypeScript version, from the repo root
+```
+
 ## Setup
 
 You need a Mac with **Xcode** and a free Apple ID. With a free Apple ID the apps stop working
