@@ -88,3 +88,7 @@ Tip: on the watch, set **Settings → General → Return to Clock → Padel Batt
 the score stays on screen during a match.
 
 If the watch won't connect or install, see [`apple/README.md`](apple/README.md).
+
+## Copyright
+
+© 2026 Divya Singh. All rights reserved. The code is public to read, but it is not licensed for reuse.
