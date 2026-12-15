@@ -26,6 +26,9 @@ A padel scorekeeper for iPhone and Apple Watch.
 You can also set up a match on the watch itself, or score on the iPhone with **Play on phone**.
 Everything is stored on your devices only.
 
+Tip: on the watch, set **Settings → General → Return to Clock → Padel Battle → After 1 hour** so
+the score stays on screen during a match.
+
 ## How it works
 
 - **The score is never stored, only the points.** A match is its setup plus the list of who won
@@ -50,46 +53,7 @@ cd apple/PadelScoreKit && swift test   # Swift scoring engine and match records
 npm ci && npm test                     # TypeScript version, from the repo root
 ```
 
-## Setup
-
-You need a Mac with **Xcode** and a free Apple ID. With a free Apple ID the apps stop working
-after **7 days**. Repeat steps 3–4 to reinstall.
-
-**One-time setup**
-
-- In Xcode, add the iPhone and watch platforms:
-  `xcodebuild -downloadPlatform iOS` and `xcodebuild -downloadPlatform watchOS`.
-- Sign in with your Apple ID in **Xcode → Settings → Accounts**.
-- Install XcodeGen: `brew install xcodegen`.
-- Turn on **Developer Mode** on the iPhone and on the watch (**Settings → Privacy & Security**).
-  The watch needs a passcode for this.
-
-**Install or update**
-
-1. Get the latest code:
-   ```bash
-   git clone https://github.com/divyasingh77488/padel-score.git   # first time only
-   cd padel-score
-   git checkout main
-   git pull
-   ```
-2. Generate and open the Xcode project:
-   ```bash
-   cd apple
-   xcodegen
-   open PadelScore.xcodeproj
-   ```
-3. **iPhone:** plug it in and unlock it. In Xcode, choose the **PadelScorePhone** scheme and
-   **your iPhone**, then press **▶**.
-4. **Watch:** wear it, unlock it and keep it near the phone. Choose the **PadelScoreWatch**
-   scheme and **your Apple Watch**, then press **▶**.
-5. If the iPhone says the developer isn't trusted, go to **Settings → General → VPN & Device
-   Management** and trust your Apple ID.
-
-Tip: on the watch, set **Settings → General → Return to Clock → Padel Battle → After 1 hour** so
-the score stays on screen during a match.
-
-If the watch won't connect or install, see [`apple/README.md`](apple/README.md).
+To build the apps yourself, see [`apple/README.md`](apple/README.md).
 
 ## Copyright
 
