@@ -11,7 +11,15 @@ final class PhoneStore: ObservableObject {
     static let history = "padel-battle/history"
     static let seenFromWatch = "padel-battle/seen-from-watch"
     static let lastSetup = "padel-battle/last-setup"
+    static let savedMatches = "padel-battle/saved-matches"
+    static let reviewAskedVersion = "padel-battle/review-asked-version"
   }
+
+  /// How many saved matches before the app asks for an App Store rating.
+  private static let matchesBeforeReview = 3
+
+  /// True when the home screen should ask for an App Store rating (once per app version).
+  @Published private(set) var wantsReview = false
 
   /// The match set up for the watch. Sending another one replaces it.
   @Published private(set) var next: PlannedMatch?
@@ -100,6 +108,7 @@ final class PhoneStore: ObservableObject {
     if save, let record = current {
       history = MatchHistory.adding(record, to: history)
       saveHistory()
+      if !record.points.isEmpty { countSavedMatches(1) }
     }
     current = nil
     saveCurrent()
@@ -121,14 +130,39 @@ final class PhoneStore: ObservableObject {
 
   private func receiveFinished(_ records: [MatchRecord]) {
     // Oldest first, so the newest ends up at the top of the history.
+    var added = 0
     for record in records.reversed() where !seenFromWatch.contains(record.id) {
       seenFromWatch.insert(record.id)
       history = MatchHistory.adding(record, to: history)
+      if !record.points.isEmpty { added += 1 }
       // The match sent to the watch has been played.
       if next?.id == record.id { clearNext() }
     }
     defaults.set(SyncCoding.encode(Array(seenFromWatch)), forKey: Key.seenFromWatch)
     saveHistory()
+    if added > 0 { countSavedMatches(added) }
+  }
+
+  // MARK: Rating
+
+  /// Call once the rating request has been shown, so it isn't shown again for this version.
+  func reviewRequested() {
+    wantsReview = false
+    defaults.set(Self.appVersion, forKey: Key.reviewAskedVersion)
+  }
+
+  private func countSavedMatches(_ count: Int) {
+    let total = defaults.integer(forKey: Key.savedMatches) + count
+    defaults.set(total, forKey: Key.savedMatches)
+    if total >= Self.matchesBeforeReview,
+      defaults.string(forKey: Key.reviewAskedVersion) != Self.appVersion
+    {
+      wantsReview = true
+    }
+  }
+
+  private static var appVersion: String {
+    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
   }
 
   // MARK: Saving
