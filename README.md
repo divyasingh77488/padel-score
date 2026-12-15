@@ -2,6 +2,8 @@
 
 A padel scorekeeper for iPhone and Apple Watch.
 
+**[Download on the App Store](https://apps.apple.com/app/id6824677315)** (free)
+
 <p>
   <img src="docs/screenshots/setup.png" width="200" alt="Setup screen">
   <img src="docs/screenshots/match.png" width="200" alt="Match screen">
@@ -88,3 +90,7 @@ Tip: on the watch, set **Settings → General → Return to Clock → Padel Batt
 the score stays on screen during a match.
 
 If the watch won't connect or install, see [`apple/README.md`](apple/README.md).
+
+## Copyright
+
+© 2026 Divya Singh. All rights reserved. The code is public to read, but it is not licensed for reuse.
