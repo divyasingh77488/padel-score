@@ -46,15 +46,6 @@ the score stays on screen during a match.
 **Built with** Swift, SwiftUI and WatchConnectivity, using Claude as a coding assistant. The
 TypeScript code in `src/` is the first version (Expo), kept as a starting point for Android.
 
-## Tests
-
-```bash
-cd apple/PadelScoreKit && swift test   # Swift scoring engine and match records
-npm ci && npm test                     # TypeScript version, from the repo root
-```
-
-To build the apps yourself, see [`apple/README.md`](apple/README.md).
-
 ## Copyright
 
 © 2026 Divya Singh. All rights reserved. The code is public to read, but it is not licensed for reuse.
